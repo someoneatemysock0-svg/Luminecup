@@ -1,0 +1,2 @@
+# Luminecup
+FOR SCHOOL, DO NOT LOOK
