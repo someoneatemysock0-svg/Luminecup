@@ -1,0 +1,341 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaCup — Her yudumda tam kıvamında.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F8F6F2',
+                        charcoal: '#1C1B1A',
+                        taupe: '#E5DFD5',
+                        stoneWarm: '#D6CFC4',
+                        copper: '#C87D55',
+                        copperLight: '#E09F7D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F6F2;
+            color: #1C1B1A;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Steam Animation */
+        @keyframes steamRise {
+            0% {
+                transform: translateY(8px) scaleX(1);
+                opacity: 0;
+            }
+            40% {
+                opacity: var(--steam-opacity, 0.45);
+            }
+            100% {
+                transform: translateY(-48px) scaleX(1.35);
+                opacity: 0;
+            }
+        }
+
+        .steam-path {
+            animation: steamRise var(--steam-duration, 3.2s) ease-out infinite;
+            transform-origin: center bottom;
+        }
+        .steam-path:nth-child(2) {
+            animation-delay: 1s;
+        }
+        .steam-path:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        /* Mug Lift Transition */
+        .mug-assembly {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mug-lifted {
+            transform: translateY(-28px);
+        }
+
+        /* Custom Minimal Range Slider */
+        input[type=range].temp-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #E5DFD5;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type=range].temp-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1C1B1A;
+            border: 3px solid #F8F6F2;
+            box-shadow: 0 4px 12px rgba(28, 27, 26, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        input[type=range].temp-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #C87D55;
+        }
+        input[type=range].temp-slider::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #1C1B1A;
+            border: 3px solid #F8F6F2;
+            box-shadow: 0 4px 12px rgba(28, 27, 26, 0.25);
+            cursor: pointer;
+        }
+
+        /* Toast Transition */
+        .toast-enter {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .toast-exit {
+            transform: translateY(20px) scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphic navbar */
+        .glass-nav {
+            background: rgba(248, 246, 242, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="selection:bg-copper/20 selection:text-charcoal">
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-taupe/70 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-full bg-charcoal flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <span class="w-2.5 h-2.5 rounded-full bg-copper shadow-[0_0_8px_#C87D55]"></span>
+                </div>
+                <span class="text-xl font-semibold tracking-tight text-charcoal">LuminaCup</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/70">
+                <a href="#urun" class="hover:text-charcoal transition-colors">Ürün</a>
+                <a href="#deneyim" class="hover:text-charcoal transition-colors">İnteraktif Deneyim</a>
+                <a href="#hikaye" class="hover:text-charcoal transition-colors">Hikayemiz</a>
+                <a href="#siparis" class="hover:text-charcoal transition-colors">Satın Al</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="#siparis" class="px-5 py-2.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-copper transition-colors duration-300 shadow-sm active:scale-95">
+                    Sipariş Ver
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-taupe/60 text-charcoal/80 text-xs font-medium tracking-wide uppercase mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-copper animate-pulse"></span>
+                            Akıllı Sıcaklık Kontrolü
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-charcoal mb-6">
+                            Her yudumda<br class="hidden sm:inline" /> tam kıvamında.
+                        </h1>
+                        <p class="text-lg sm:text-xl text-charcoal/70 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
+                            İçeceklerinizi 40°C ile 65°C arasında sabit tutan akıllı kupa. Kahve ve çay keyfiniz asla yarıda kalmasın.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#deneyim" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal text-cream font-medium text-sm hover:bg-copper transition-all duration-300 shadow-lg shadow-charcoal/10 active:scale-95">
+                                Sıcaklığı Dene
+                            </a>
+                            <a href="#urun" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border border-charcoal/20 text-charcoal font-medium text-sm hover:border-charcoal/50 hover:bg-taupe/30 transition-all duration-300">
+                                Keşfet
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Illustration -->
+                    <div class="lg:col-span-6 flex justify-center items-center relative">
+                        <!-- Ambient Warm Glow -->
+                        <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-copper/10 blur-3xl -z-10"></div>
+                        
+                        <div class="relative w-full max-w-sm aspect-square rounded-[2.5rem] bg-gradient-to-b from-taupe/40 to-taupe/10 border border-taupe/80 flex items-center justify-center shadow-[0_24px_60px_-15px_rgba(28,27,26,0.08)]">
+                            <!-- Hero Mug SVG -->
+                            <svg viewBox="0 0 320 320" class="w-72 h-72 sm:w-80 sm:h-80 drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heroMugGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#2D2B29"/>
+                                        <stop offset="35%" stop-color="#1C1B1A"/>
+                                        <stop offset="100%" stop-color="#121110"/>
+                                    </linearGradient>
+                                    <linearGradient id="heroCoasterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#353331"/>
+                                        <stop offset="50%" stop-color="#1C1B1A"/>
+                                        <stop offset="100%" stop-color="#141312"/>
+                                    </linearGradient>
+                                    <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="4" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Gentle Steam -->
+                                <g stroke="#C87D55" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.4" style="--steam-opacity: 0.4; --steam-duration: 3.4s;">
+                                    <path class="steam-path" d="M135 88 C128 65, 145 55, 138 35" />
+                                    <path class="steam-path" d="M160 84 C168 60, 150 48, 158 28" />
+                                    <path class="steam-path" d="M185 88 C192 65, 175 55, 182 35" />
+                                </g>
+
+                                <!-- Floor Shadow -->
+                                <ellipse cx="160" cy="266" rx="92" ry="14" fill="#1C1B1A" opacity="0.14" />
+
+                                <!-- Wireless Charging Coaster -->
+                                <path d="M86 244 L234 244 L238 258 C238 265, 82 265, 82 258 Z" fill="url(#heroCoasterGrad)"/>
+                                <ellipse cx="160" cy="244" rx="74" ry="11" fill="#2A2826" stroke="#423F3C" stroke-width="1"/>
+                                <!-- Subtle Copper Charging Ring -->
+                                <circle cx="160" cy="255" r="3" fill="#C87D55" filter="url(#ledGlow)" />
+
+                                <!-- Mug Handle -->
+                                <path d="M214 128 C258 128, 258 208, 212 208" fill="none" stroke="#1C1B1A" stroke-width="18" stroke-linecap="round"/>
+                                <path d="M214 128 C258 128, 258 208, 212 208" fill="none" stroke="#302E2C" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+                                <!-- Mug Body -->
+                                <path d="M100 100 L220 100 L214 234 C214 246, 106 246, 106 234 Z" fill="url(#heroMugGrad)"/>
+                                <!-- Mug Rim -->
+                                <ellipse cx="160" cy="100" rx="60" ry="12" fill="#2E2C2A" stroke="#3E3B38" stroke-width="1.5"/>
+                                <ellipse cx="160" cy="100" rx="53" ry="8.5" fill="#141312"/>
+                                <!-- Warm Coffee Surface -->
+                                <ellipse cx="160" cy="102" rx="48" ry="6.5" fill="#4A2E1B"/>
+
+                                <!-- LED Temperature Pill Indicator -->
+                                <rect x="136" y="210" width="48" height="18" rx="9" fill="#0F0E0D" opacity="0.6"/>
+                                <circle cx="146" cy="219" r="3" fill="#C87D55" filter="url(#ledGlow)" />
+                                <text x="166" y="223" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#F8F6F2" text-anchor="middle">58°C</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE MUG PROTOTYPE (KEY FEATURE) -->
+        <section id="deneyim" class="py-20 sm:py-28 bg-white/60 border-y border-taupe/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-copper mb-3 block">İnteraktif Prototip</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal mb-4">Kendi kıvamınızı keşfedin</h2>
+                    <p class="text-charcoal/70 text-base sm:text-lg">Sıcaklığı ayarlayın, mat yüzey rengini değiştirin ve kablosuz altlık deneyimini canlı test edin.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center bg-cream rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-taupe shadow-[0_20px_50px_-20px_rgba(28,27,26,0.06)]">
+                    
+                    <!-- Left: Interactive Mug Stage -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center relative py-6">
+                        <!-- Dynamic Temperature Aura -->
+                        <div id="tempAura" class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full blur-3xl transition-colors duration-500 -z-0" style="background-color: rgba(200, 125, 85, 0.16);"></div>
+
+                        <!-- Interactive Status Badge -->
+                        <div class="relative z-10 mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-taupe text-xs font-medium text-charcoal shadow-sm">
+                            <span id="statusDot" class="w-2 h-2 rounded-full bg-copper animate-pulse"></span>
+                            <span id="statusText">Şarj Oluyor • Kablosuz Altlıkta</span>
+                        </div>
+
+                        <!-- SVG Prototype -->
+                        <div class="relative z-10 w-full max-w-xs sm:max-w-sm">
+                            <svg id="interactiveMugSvg" viewBox="0 0 340 330" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <filter id="ledGlowInteractive" x="-60%" y="-60%" width="220%" height="220%">
+                                        <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Floor Shadow -->
+                                <ellipse id="coasterShadow" cx="170" cy="282" rx="96" ry="14" fill="#1C1B1A" opacity="0.12" />
+
+                                <!-- Wireless Charging Coaster (Stationary) -->
+                                <g id="coasterGroup">
+                                    <path id="coasterBody" d="M90 258 L250 258 L254 274 C254 282, 86 282, 86 274 Z" fill="#1C1B1A" class="transition-colors duration-500"/>
+                                    <ellipse id="coasterTop" cx="170" cy="258" rx="80" ry="12" fill="#2A2826" stroke="#3F3C39" stroke-width="1" class="transition-colors duration-500"/>
+                                    <!-- Charging LED on Coaster -->
+                                    <circle id="coasterLed" cx="170" cy="271" r="3.5" fill="#C87D55" filter="url(#ledGlowInteractive)" class="transition-all duration-300"/>
+                                </g>
+
+                                <!-- Mug Shadow on Coaster -->
+                                <ellipse id="mugOnCoasterShadow" cx="170" cy="256" rx="58" ry="8" fill="#000000" opacity="0.35" class="transition-all duration-500"/>
+
+                                <!-- Mug Assembly (Lifts up & down) -->
+                                <g id="mugAssembly" class="mug-assembly">
+                                    <!-- Dynamic Steam -->
+                                    <g id="steamGroup" stroke="#C87D55" stroke-width="3.5" stroke-linecap="round" fill="none" style="--steam-opacity: 0.45; --steam-duration: 3s;">
+                                        <path class="steam-path" d="M142 92 C134 68, 152 54, 144 32" />
+                                        <path class="steam-path" d="M170 86 C178 60, 160 46, 168 24" />
+                                        <path class="steam-path" d="M198 92 C206 68, 188 54, 196 32" />
+                                    </g>
+
+                                    <!-- Handle -->
+                                    <path id="mugHandle" d="M226 132 C272 132, 272 214, 224 214" fill="none" stroke="#1C1B1A" stroke-width="19" stroke-linecap="round" class="transition-colors duration-500"/>
+                                    <path id="mugHandleHighlight" d="M226 132 C272 132, 272 214, 224 214" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.08"/>
+
+                                    <!-- Mug Body -->
+                                    <path id="mugBody" d="M106 104 L234 104 L228 242 C228 256, 112 256, 112 242 Z" fill="#1C1B1A" class="transition-colors duration-500"/>
+                                    <!-- Subtle Matte Shading -->
+                                    <path d="M106 104 L148 104 L148 252 C122 250, 112 246, 112 242 Z" fill="#FFFFFF" opacity="0.06"/>
+                                    <path d="M198 104 L234 104 L228 242 C228 247, 214 251, 198 252 Z" fill="#000000" opacity="0.12"/>
+
+                                    <!-- Mug Rim -->
+                                    <ellipse id="mugRim" cx="170" cy="104" rx="64" ry="12.5" fill="#2A2826" stroke="#423F3C" stroke-width="1.2" class="transition-colors duration-500"/>
+                                    <ellipse cx="170" cy="104" rx="56" ry="9" fill="#171615"/>
+                                    <!-- Drink Surface -->
+                                    <ellipse cx="170" cy="106" rx="51" ry="7" fill="#52331E"/>
+
+                                    <!-- Integrated LED Display -->
+                                    <rect x="140" y="212" width="60" height="22" rx="11" fill="#121110" opacity="0.82"/>
+                                    <circle id="mugLedDot" cx="152" cy="223" r="3.5" fill="#C87D55" filter="url(#ledGlowInteractive)" class="transition-colors duration-300"/>
+                                    <text id="mugTempText" x="176" y="227" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#F8F6F2" text-anchor="middle">58°C</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Lift / Place Coaster Toggle Button -->
+                        <button id="toggleCoasterBtn" type="button" class="relative z-10 mt-4 inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-taupe hover:border-copper text-sm font-medium text-charcoal shadow-sm transition-all a
